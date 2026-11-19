@@ -1,80 +1,85 @@
+<h1>Plant Management App</h1>
+
+<p>This app is all about managing plants!</p>
+
 <div class="container">
-  <h1>Plant Management App</h1>
+  <p-card header="Features">
+    <p-table [value]="features()">
+      <ng-template #header>
+        <tr>
+          <th>Name</th>
+          <th>Status</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-feature>
+        <tr>
+          <td>{{ feature.name }}</td>
+          <td>{{
+              feature.enabled ? '✅' :
+                '❌'
+            }}
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
 
-  <p>This app is all about managing plants!</p>
+  <p-card header="Locations">
+    <p-table [value]="locations()">
+      <ng-template #header>
+        <tr>
+          <th>Name</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-location>
+        <tr>
+          <td>{{ location.name }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
 
-  <div class="container-layout">
-    <div class="container-inner">
-      <h3>Locations</h3>
-      <div class="content">
-        @if (isLoadingLocations()) {
-          <nz-spin class="spinner" nzSpinning/>
-        } @else {
-          <ul>
-            @for (loc of locations(); track loc.id) {
-              <li>{{ loc.name }}</li>
-            }
-          </ul>
-        }
-      </div>
-    </div>
-    <div class="container-inner">
-      <h3>Rooms</h3>
-      <div class="content">
-        @if (isLoadingRooms()) {
-          <nz-spin class="spinner" nzSpinning/>
-        } @else {
-          <nz-table [nzData]="rooms() ?? []" [nzFrontPagination]="false">
-            <thead>
-            <tr>
-              <th>Name</th>
-              <th>Temperature</th>
-              <th>Humidity</th>
-              <th>Orientation</th>
-              <th>Location</th>
-            </tr>
-            </thead>
-            <tbody>
-              @for (data of rooms(); track data.id) {
-                <tr>
-                  <td>{{ data.name }}</td>
-                  <td>{{ data.temperature }}°C</td>
-                  <td>{{ data.humidity }}%</td>
-                  <td>{{ data.orientation }}</td>
-                  <td>{{ data.location?.name }}</td>
-                </tr>
-              }
-            </tbody>
-          </nz-table>
-        }
-      </div>
-    </div>
-  </div>
-  <div class="container-inner">
-    <h3>Plants</h3>
-    <div class="content">
-      @if (isLoadingPlants()) {
-        <nz-spin class="spinner" nzSpinning/>
-      } @else {
-        <nz-table [nzData]="plants() ?? []" [nzFrontPagination]="false">
-          <thead>
-          <tr>
-            <th>Name</th>
-            <th>Name (Latin)</th>
-            <th>Watered On</th>
-          </tr>
-          </thead>
-          <tbody>
-            @for (data of plants(); track data.id) {
-              <tr>
-                <td>{{ data.name }}</td>
-                <td>{{ data.nameLatin }}</td>
-                <td>{{ data.wateredOn | date : 'fullDate' }}</td>
-              </tr>
-            }
-          </tbody>
-        </nz-table>
-      }
-    </div>
-  </div>
+  <p-card header="Rooms">
+    <p-table [value]="rooms()">
+      <ng-template #header>
+        <tr>
+          <th>Name</th>
+          <th>Temp.</th>
+          <th>Hum.</th>
+          <th>Orientation</th>
+          <th>Location</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-room>
+        <tr>
+          <td>{{ room.name }}</td>
+          <td>{{ room.temperature }}°C</td>
+          <td>{{ room.humidity }}%</td>
+          <td>{{ room.orientation }}</td>
+          <td>{{ room.location?.name }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+
+  <p-card header="Plants">
+    <p-table [value]="plants()">
+      <ng-template #header>
+        <tr>
+          <th>Name</th>
+          <th>Scientific Name</th>
+          <th>Watered On</th>
+          <th>Room</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-plant>
+        <tr>
+          <td>{{ plant.name }}</td>
+          <td>{{ plant.scientificName }}</td>
+          <td>{{ plant.wateredOn | date : 'fullDate' }}</td>
+          <td>{{ plant.room?.name }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
 </div>
