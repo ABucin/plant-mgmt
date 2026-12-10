@@ -1,6 +1,15 @@
-.container {
-  padding: var(--padding);
+:host {
   display: grid;
-  gap: var(--gap);
-  grid-template-columns: 1fr 1fr 2fr 2fr;
+  gap: var(--gap-lg);
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: max-content auto;
+  gap: var(--gap-lg);
 }

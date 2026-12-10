@@ -1,0 +1,60 @@
+@if (locations().length) {
+  <p-card header="Locations">
+    <p-table [value]="locations()">
+      <ng-template #header>
+        <tr>
+          <th>Name</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-location>
+        <tr>
+          <td>{{ location.name }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+}
+
+<p-card header="Rooms">
+  <p-table [value]="rooms()">
+    <ng-template #header>
+      <tr>
+        <th>Name</th>
+        <th>Temp.</th>
+        <th>Hum.</th>
+        <th>Orientation</th>
+        <th>Location</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-room>
+      <tr>
+        <td>{{ room.name }}</td>
+        <td>{{ room.temperature }}°C</td>
+        <td>{{ room.humidity }}%</td>
+        <td>{{ room.orientation }}</td>
+        <td>{{ room.location?.name }}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-card>
+
+<p-card header="Plants">
+  <p-table [value]="plants()">
+    <ng-template #header>
+      <tr>
+        <th>Name</th>
+        <th>Scientific Name</th>
+        <th>Watered On</th>
+        <th>Room</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-plant>
+      <tr>
+        <td>{{ plant.name }}</td>
+        <td>{{ plant.scientificName }}</td>
+        <td>{{ plant.wateredOn | date : 'fullDate' }}</td>
+        <td>{{ plant.room?.name }}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-card>

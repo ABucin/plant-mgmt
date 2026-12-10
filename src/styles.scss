@@ -1,3 +1,5 @@
+@import "@openng/icons/openng-icons.css";
+
 :root {
   --body-font: "Google Sans";
   --title-font: "Playfair Display";
@@ -29,7 +31,6 @@ html, body {
 
 body {
   font-family: var(--body-font), sans-serif;
-  padding: var(--padding);
 }
 
 h1,h2,h3,h4 {
